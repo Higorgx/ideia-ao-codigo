@@ -3,15 +3,86 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lancheiro: painel do projeto</title>
+<meta name="color-scheme" content="light dark">
+<title>Painel do projeto</title>
 
 <!--
-  MODELO OFICIAL DO PAINEL
+  MODELO OFICIAL DO PAINEL (sem dependências externas; abre direto no navegador).
+
   Regras:
-  1) Preservar layout, CSS e script de renderização.
-  2) Atualizar somente o bloco JSON script#dados.
-  3) Não inventar números; usar "pendente" ou vazio quando necessário.
+  1) Na fase 0, ajuste UMA vez o título e os tokens de cor em :root para a identidade de docs/design.md.
+  2) Depois disso, preserve layout, CSS e o script de renderização.
+  3) A cada história e a cada gate, altere somente o bloco JSON script#dados.
+  4) Não invente números: use "pendente" ou vazio quando não houver dado.
+  5) Ao gerar o JSON, escreva "<" como \u003c dentro dos textos (impede fechar o bloco por engano).
+  6) Não coloque segredos aqui. "usuario" e "senha" são só de contas de TESTE; deixe vazio se não houver.
+  7) O painel é arquivo de acompanhamento: não o sirva pela aplicação nem o publique com ela.
+
+  Valores de "estado": feito | andamento | pendente | bloqueado
+  Valores de estado de fato em "requisitos": C | D | H | P | A  (ver references/requisitos.md)
+  Valores de testes.passando: sim | nao | pendente
+
+  Formato dos itens:
+    etapas[]    { "nome", "estado", "gate" }                         gate: texto livre, ex. "aprovado em AAAA-MM-DD"
+    fases[]     { "nome", "estado", "feitas": n, "total": n }
+    trabalho.itens[] { "id", "titulo", "fase", "estado", "criterios": ["..."] }
+    requisitos[]{ "id", "titulo", "estado", "historia" }
+    decisoes[]  { "data", "titulo", "motivo" }
+    registro[]  { "data", "texto" }                                  últimas ações, mais recente primeiro
+    fila[]      { "texto" }                                          o que se espera do usuário
 -->
+<style>
+  :root {
+    --cor-fundo: #f5f6f8;
+    --cor-superficie: #ffffff;
+    --cor-texto: #1b1f24;
+    --cor-texto-suave: #5a6370;
+    --cor-borda: #d8dce2;
+    --cor-destaque: #1a56db;
+    --cor-sucesso: #1a7f4b;
+    --cor-aviso: #9a6700;
+    --cor-erro: #c0262d;
+    --raio: 6px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --cor-fundo: #14171b;
+      --cor-superficie: #1d2126;
+      --cor-texto: #e8eaed;
+      --cor-texto-suave: #a0a8b3;
+      --cor-borda: #333a42;
+      --cor-destaque: #6ea0ff;
+      --cor-sucesso: #4cc38a;
+      --cor-aviso: #e3b341;
+      --cor-erro: #ff7b72;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--cor-fundo); color: var(--cor-texto); }
+  header, main, footer { max-width: 72rem; margin: 0 auto; padding: 1rem; }
+  h1 { margin: 0; font-size: 1.5rem; }
+  h2 { margin: 0 0 .75rem; font-size: 1.1rem; }
+  .suave { color: var(--cor-texto-suave); }
+  .grade { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); }
+  section, .agora { background: var(--cor-superficie); border: 1px solid var(--cor-borda); border-radius: var(--raio); padding: 1rem; }
+  .agora { border-left: 6px solid var(--cor-destaque); margin-bottom: 1rem; }
+  .agora h2 { font-size: 1.25rem; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  li { padding: .5rem 0; border-top: 1px solid var(--cor-borda); }
+  li:first-child { border-top: 0; }
+  .selo { display: inline-block; min-width: 6.5rem; text-align: center; padding: 0 .5rem; border: 1px solid currentColor; border-radius: 999px; font-size: .8rem; font-weight: 600; }
+  .feito { color: var(--cor-sucesso); }
+  .andamento { color: var(--cor-destaque); }
+  .pendente { color: var(--cor-texto-suave); }
+  .bloqueado { color: var(--cor-erro); }
+  progress { width: 100%; height: .75rem; accent-color: var(--cor-destaque); }
+  details summary { cursor: pointer; }
+  summary:focus-visible, a:focus-visible { outline: 3px solid var(--cor-destaque); outline-offset: 2px; }
+  code { padding: .1rem .3rem; border-radius: 4px; background: var(--cor-fundo); }
+  .vazio { color: var(--cor-texto-suave); font-style: italic; }
+  @media (prefers-reduced-motion: no-preference) { progress { transition: all .3s; } }
+</style>
+
 <script id="dados" type="application/json">
 {
   "atualizado_em": "AAAA-MM-DD HH:MM",
@@ -30,8 +101,8 @@
     "usuario": "",
     "senha": "",
     "relatorio": "",
-    "vazio_titulo": "",
-    "vazio_texto": ""
+    "vazio_titulo": "Ainda não há o que testar",
+    "vazio_texto": "O roteiro aparece aqui ao fim de cada fase."
   },
   "fases": [],
   "requisitos": [],
@@ -42,16 +113,123 @@
     "passando": "pendente",
     "texto": ""
   },
-  "rodape": "Fonte dos dados: docs/status.md, docs/gates.md, docs/decisoes.md e docs/pendencias-do-usuario.md."
+  "rodape": "Fonte dos dados: docs/status.md, docs/plano.md, docs/gates.md, docs/decisoes.md e docs/erros.md."
 }
 </script>
-
-<!--
-  Copie para este arquivo o layout completo de dashboard/index.html
-  quando inicializar um projeto novo com esta skill.
--->
 </head>
 <body>
-<p>Template de dados do painel. Copie o layout completo do painel oficial e mantenha este bloco id="dados".</p>
+<header>
+  <h1 id="titulo">Painel do projeto</h1>
+  <p class="suave">Atualizado em <span id="atualizado"></span></p>
+</header>
+
+<main>
+  <div class="agora" role="status" aria-live="polite">
+    <h2 id="agora-titulo"></h2>
+    <p id="agora-resumo"></p>
+  </div>
+
+  <div class="grade">
+    <section aria-labelledby="h-etapas"><h2 id="h-etapas">Etapas e gates</h2><ul id="etapas"></ul></section>
+    <section aria-labelledby="h-fases"><h2 id="h-fases">Fases</h2><ul id="fases"></ul></section>
+    <section aria-labelledby="h-fila"><h2 id="h-fila">O que se espera de você</h2><ul id="fila"></ul></section>
+    <section aria-labelledby="h-testar"><h2 id="h-testar">Como testar</h2><div id="testar"></div></section>
+    <section aria-labelledby="h-trabalho"><h2 id="h-trabalho">Histórias</h2><p class="suave" id="trabalho-apoio"></p><ul id="trabalho"></ul></section>
+    <section aria-labelledby="h-req"><h2 id="h-req">Requisitos</h2><ul id="requisitos"></ul></section>
+    <section aria-labelledby="h-dec"><h2 id="h-dec">Decisões tomadas sem consulta</h2><ul id="decisoes"></ul></section>
+    <section aria-labelledby="h-reg"><h2 id="h-reg">Últimas ações</h2><ul id="registro"></ul></section>
+    <section aria-labelledby="h-testes"><h2 id="h-testes">Testes automáticos</h2><p id="testes"></p></section>
+  </div>
+</main>
+
+<footer class="suave"><small id="rodape"></small></footer>
+
+<script>
+(function () {
+  "use strict";
+  var d = JSON.parse(document.getElementById("dados").textContent);
+  var ROTULO = { feito: "Feito", andamento: "Em andamento", pendente: "Por fazer", bloqueado: "Bloqueado" };
+
+  function el(tag, texto, classe) {
+    var e = document.createElement(tag);
+    if (texto !== undefined && texto !== null) e.textContent = texto;
+    if (classe) e.className = classe;
+    return e;
+  }
+  function selo(estado) {
+    var s = ROTULO[estado] ? estado : "pendente";
+    return el("span", ROTULO[s], "selo " + s);
+  }
+  function lista(id, itens, montar, vazio) {
+    var ul = document.getElementById(id);
+    ul.textContent = "";
+    if (!itens || !itens.length) { ul.appendChild(el("li", vazio || "Nada por aqui ainda.", "vazio")); return; }
+    itens.forEach(function (it) { var li = el("li"); montar(li, it); ul.appendChild(li); });
+  }
+  function txt(id, valor) { document.getElementById(id).textContent = valor || ""; }
+
+  txt("atualizado", d.atualizado_em);
+  txt("agora-titulo", (d.agora && d.agora.titulo) || "Sem atualização ainda");
+  txt("agora-resumo", d.agora && d.agora.resumo);
+  txt("rodape", d.rodape);
+
+  lista("etapas", d.etapas, function (li, e) {
+    li.appendChild(selo(e.estado)); li.appendChild(document.createTextNode(" " + e.nome));
+    if (e.gate) li.appendChild(el("span", " — gate: " + e.gate, "suave"));
+  }, "Etapas ainda não registradas.");
+
+  lista("fases", d.fases, function (li, f) {
+    var total = Number(f.total) || 0, feitas = Number(f.feitas) || 0;
+    li.appendChild(selo(f.estado)); li.appendChild(document.createTextNode(" " + f.nome));
+    if (total) {
+      var p = el("progress"); p.max = total; p.value = feitas;
+      p.setAttribute("aria-label", f.nome + ": " + feitas + " de " + total + " histórias");
+      li.appendChild(p); li.appendChild(el("small", feitas + " de " + total + " histórias", "suave"));
+    }
+  }, "Fases ainda não planejadas.");
+
+  lista("fila", d.fila, function (li, f) { li.textContent = f.texto; }, "Nada esperado de você agora.");
+
+  var t = d.como_testar || {}, alvo = document.getElementById("testar");
+  alvo.textContent = "";
+  if (t.endereco || t.comando || t.relatorio) {
+    if (t.endereco) { var a = el("p", "Endereço: "); a.appendChild(el("code", t.endereco)); alvo.appendChild(a); }
+    if (t.comando) { var c = el("p", "Comando: "); c.appendChild(el("code", t.comando)); alvo.appendChild(c); }
+    if (t.usuario) { var u = el("p", "Conta de teste: "); u.appendChild(el("code", t.usuario + (t.senha ? " / " + t.senha : ""))); alvo.appendChild(u); }
+    if (t.relatorio) alvo.appendChild(el("p", t.relatorio));
+  } else {
+    alvo.appendChild(el("p", t.vazio_titulo || "Ainda não há o que testar"));
+    alvo.appendChild(el("p", t.vazio_texto || "", "suave"));
+  }
+
+  txt("trabalho-apoio", d.trabalho && d.trabalho.apoio);
+  lista("trabalho", d.trabalho && d.trabalho.itens, function (li, h) {
+    var det = el("details"), sum = el("summary");
+    sum.appendChild(selo(h.estado)); sum.appendChild(document.createTextNode(" " + h.id + " " + h.titulo));
+    if (h.fase) sum.appendChild(el("span", " (" + h.fase + ")", "suave"));
+    det.appendChild(sum);
+    var ul = el("ul");
+    (h.criterios || []).forEach(function (c) { ul.appendChild(el("li", c)); });
+    det.appendChild(ul); li.appendChild(det);
+  }, "Histórias ainda não planejadas.");
+
+  lista("requisitos", d.requisitos, function (li, r) {
+    li.appendChild(el("strong", r.id)); li.appendChild(document.createTextNode(" " + r.titulo + " "));
+    li.appendChild(el("span", "[" + r.estado + "]" + (r.historia ? " · " + r.historia : ""), "suave"));
+  }, "Requisitos ainda não registrados.");
+
+  lista("decisoes", d.decisoes, function (li, x) {
+    li.appendChild(el("strong", x.data + " " + x.titulo)); li.appendChild(el("div", x.motivo, "suave"));
+  }, "Nenhuma decisão tomada sem consulta.");
+
+  lista("registro", d.registro, function (li, r) { li.appendChild(el("strong", r.data + " ")); li.appendChild(document.createTextNode(r.texto)); });
+
+  var ts = d.testes || {};
+  var testes = document.getElementById("testes");
+  testes.appendChild(el("strong", ts.passando === "sim" ? "Passando" : ts.passando === "nao" ? "Falhando" : "Pendente",
+    ts.passando === "sim" ? "feito" : ts.passando === "nao" ? "bloqueado" : "pendente"));
+  if (ts.texto) testes.appendChild(el("span", " — " + ts.texto, "suave"));
+})();
+</script>
 </body>
 </html>

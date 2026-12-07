@@ -30,6 +30,7 @@ Dentro da fase, trabalhe com autonomia. No fim da fase, pare sempre: o que você
 - Confirme que nenhuma dependência está pendente e que nenhum requisito citado está em `[H]`, `[P]` ou `[A]`.
 - Aplique a regra de validação documental de `laravel-rust.md`: confirme na documentação da versão instalada e no código do projeto cada recurso do framework de que vai precisar, e confira que está liberado na matriz de capacidades.
 - Se a história cria ou altera rotas, páginas ou props, atualize `docs/rotas-e-paginas.md` primeiro e mude handler e página na mesma história.
+- Se a história cria ou altera tela, siga `docs/design.md`: use `frontend-design` (se disponível) antes de codar a interface e revise o resultado com `web-design-guidelines` (ou o checklist de `react-frontend.md`), registrando achados e correções no status da história. No modo normal, mostre paleta, tipografia e wireframes e espere aprovação antes de codar; no modo autônomo, grave `docs/design.md`, regenere o painel e siga.
 
 ## Decisões durante a execução
 
@@ -115,6 +116,7 @@ Ao iniciar ou retomar uma sessão: leia `status.md`, depois `gates.md`, depois a
 - Rode primeiro os testes da história; a suíte completa antes do commit.
 - Mantenha os documentos de estado curtos e atuais.
 - Compilação de Rust é lenta: compile e teste de forma incremental, e não apague o cache de compilação sem motivo.
+- Skills que reduzem token (voz curta, padrões de trabalho enxutos) e quando não usá-las: `skills-complementares.md`.
 
 ## Painel de progresso
 
@@ -128,7 +130,8 @@ Regras:
 
 - A fonte de verdade são `status.md`, `plano.md`, `gates.md` e `erros.md`. O painel é gerado a partir deles e nunca é editado à mão; se divergir, regenere.
 - Regenere ao concluir cada história e ao parar.
-- Preserve o layout e o script de renderização do painel; altere somente o bloco JSON `script#dados`.
+- Preserve o layout e o script de renderização do painel; altere somente o bloco JSON `script#dados`. O formato dos itens está no comentário no topo do modelo. Única exceção: na fase 0, ajuste uma vez o título e os tokens de cor de `:root` para a identidade de `docs/design.md`.
+- Nunca ponha segredo no painel: `usuario` e `senha` de `como_testar` são só de contas de teste.
 - Crie o painel na fase 0. Um script pequeno que lê os Markdown e escreve o HTML evita reescrever a página inteira a cada vez.
 - O painel é um arquivo de acompanhamento, não uma tela do produto: não o sirva pela aplicação nem o publique junto com ela.
 - Se o usuário disser que não quer o painel, não o mantenha.

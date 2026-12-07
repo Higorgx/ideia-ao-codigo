@@ -9,26 +9,6 @@ Método para levar uma ideia vaga de software até um projeto especificado, arqu
 
 O método nasceu de um fluxo real (um sistema operacional construído por um agente a partir de um único `prd.md`) e corrige as falhas dele. A análise completa está em `references/metodologia.md`; leia quando precisar entender o porquê de uma regra ou adaptar o método.
 
-## Regras extras de arquitetura
-
-- Na etapa de arquitetura, crie um projeto Laravel Rust descartável em pasta temporária antes de fechar qualquer decisão que dependa da versão do framework.
-- Confirme `Cargo.toml`, `Cargo.lock`, `package.json`, estrutura gerada e recursos críticos nesse projeto. Não transforme pendência de framework em decisão `[D]` sem a prova.
-- Para sistemas multi-loja, aplique `assets/templates/multi-loja.md` antes do Gate 4. O checklist cobre tenant central, RLS, jobs, webhooks, broadcasts, P-05, chaves compostas e testes de cruzamento.
-- Se `frontend-design` e `web-design-guidelines` não estiverem instaladas no projeto, instale antes da etapa de arquitetura com:
-  - `npx skills add anthropics/skills --skill frontend-design -a claude-code -y`
-  - `npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a claude-code -y`
-- Na etapa de arquitetura, carregue `frontend-design` para gerar `docs/design.md` com: superfícies, público, ação principal, restrições, paleta, tipografia, wireframes ASCII, detalhe diferenciador e componentes base.
-- Use `assets/templates/design.md` como modelo-base obrigatório do guia visual (paleta, tipografia Archivo empacotada no build, comanda, trilho e regras de texto em PT-BR).
-- Use `assets/templates/dashboard-index.html` como modelo-base obrigatório do painel; durante a execução, atualize somente o bloco JSON `script#dados`.
-
-## Regras extras de implementação de tela
-
-- Em toda história que cria ou altera tela, carregue `frontend-design` antes de codar a interface.
-- Ao concluir cada tela, revise com `web-design-guidelines` e registre achados e correções no status da história.
-- Em modo normal (não autônomo), apresente paleta, tipografia e wireframes, e aguarde aprovação antes de codar interface.
-- Em modo autônomo, grave `docs/design.md`, registre no dashboard e siga para implementação.
-- Em modo autônomo, preserve o layout do dashboard e altere somente o bloco `script#dados` a cada história e a cada gate.
-
 ## A ideia central
 
 Um agente autônomo produz bem quando três coisas existem antes da primeira linha de código:
@@ -57,10 +37,10 @@ Tudo o que vem antes (entrevista, requisitos) existe para que o PRD seja verdade
 | 1. Descoberta | Entrevista adaptativa sobre problema, usuários, funcionalidades, regras, restrições | `references/entrevista.md` | `docs/descoberta.md` | 1 |
 | 2. Requisitos | Organiza o que foi dito em requisitos rastreáveis com critérios de aceite | `references/requisitos.md` | `docs/requisitos.md` | 2 |
 | 3. PRD | Consolida a fonte de verdade | `references/prd.md` | `docs/prd.md` | 3 |
-| 4. Arquitetura | Verificação do Laravel Rust, banco, autenticação, mapa de rotas e páginas | `references/arquitetura.md`, `references/laravel-rust.md`, `references/react-frontend.md`, `references/engenharia.md`, `frontend-design` | `docs/arquitetura.md`, `docs/design.md`, `docs/rotas-e-paginas.md`, `docs/laravel-rust-capacidades.md` | 4 |
+| 4. Arquitetura | Verificação do Laravel Rust (com projeto descartável), banco, autenticação, mapa de rotas e páginas, identidade visual | `references/arquitetura.md`, `references/laravel-rust.md`, `references/react-frontend.md`, `references/engenharia.md`, `references/skills-complementares.md`; `assets/templates/multi-tenant.md` se o sistema atender várias organizações | `docs/arquitetura.md`, `docs/design.md`, `docs/rotas-e-paginas.md`, `docs/laravel-rust-capacidades.md` | 4 |
 | 5. Planejamento | Fases, épicos, histórias, tarefas, dependências | `references/planejamento.md` | `docs/plano.md` | 5 |
 | 6. Autorização | Usuário libera o início | `references/gates.md` | registro em `docs/gates.md` | 6 |
-| 7. Execução | Ciclo fase → testes → validação humana → próxima fase | `references/execucao.md`, `frontend-design`, `web-design-guidelines` | código, `status.md`, `decisoes.md`, `erros.md`, painel | um por fase |
+| 7. Execução | Ciclo fase → testes → validação humana → próxima fase | `references/execucao.md`, `references/skills-complementares.md` | código, `status.md`, `decisoes.md`, `erros.md`, painel | um por fase |
 
 Leia o arquivo de referência da etapa quando entrar nela, não todos de uma vez. Os modelos de cada documento estão em `assets/templates/` (os de `status.md`, `gates.md`, `decisoes.md` e `erros.md` estão juntos em `registros.md`); copie e preencha, sem remover seções (seção que não se aplica recebe "Não se aplica" e o motivo).
 
@@ -108,6 +88,14 @@ Crie a pasta `<projeto>` (com `git init`) e `docs/` logo no início da descobert
 
 Se um requisito do usuário entrar em conflito com a stack, não escolha por ele: mostre o conflito e as saídas possíveis.
 
+## Skills complementares (opcionais)
+
+Duas famílias de Skills de terceiros elevam o resultado sem mudar o processo: **interface** (`frontend-design`, `web-design-guidelines`, boas práticas de React) e **economia de tokens** (voz curta e padrões de trabalho enxutos). Detalhes, origens, comandos e limites em `references/skills-complementares.md`.
+
+- Se já estiverem instaladas, use-as: interface na etapa 4 e em toda história que cria ou altera tela; economia de tokens só no trabalho interno da execução, nunca nos documentos nem nas mensagens ao usuário.
+- Se não estiverem, ofereça instalar e **espere o "sim" do usuário**; não instale por conta própria nem com confirmação automática. Sem elas, o método segue com o mínimo descrito nos modelos.
+- Elas não substituem gate, estado de fato nem a regra de não escrever código de produto antes do Gate 6.
+
 ## Como falar com o usuário
 
 - Escreva no idioma dele e no nível técnico dele; os documentos do projeto também são escritos nesse idioma. Quem descreve uma ideia de negócio não precisa ouvir "bounded context".
@@ -118,7 +106,6 @@ Se um requisito do usuário entrar em conflito com a stack, não escolha por ele
 ## Arquivos desta Skill
 
 - `references/metodologia.md`: de onde o método vem, diagnóstico e melhorias.
-- `references/entrevista.md`, `requisitos.md`, `prd.md`, `arquitetura.md`, `laravel-rust.md`, `react-frontend.md`, `engenharia.md`, `planejamento.md`, `gates.md`, `execucao.md`: uma por responsabilidade.
-- `assets/templates/`: modelos de todos os documentos.
+- `references/entrevista.md`, `requisitos.md`, `prd.md`, `arquitetura.md`, `laravel-rust.md`, `react-frontend.md`, `engenharia.md`, `planejamento.md`, `gates.md`, `execucao.md`, `skills-complementares.md`: uma por responsabilidade.
+- `assets/templates/`: modelos de todos os documentos, o checklist multi-tenant e o painel de progresso.
 - `exemplos/`: entrevista, PRD e plano de um caso simulado, mais o relatório da simulação.
-- `README.md`: instalação, uso em outros agentes, manutenção.

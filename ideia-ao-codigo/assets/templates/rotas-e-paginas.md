@@ -4,7 +4,7 @@ O que liga o backend ao frontend: para cada rota, qual handler responde, qual p�
 
 Tipos TypeScript das props: escritos à mão em `resources/js/types/`, espelhando as structs Rust; protegidos pelo teste:
 
-Para fases 0 e 1, o mapa deve conter nome e tipo de cada prop. Para qualquer entidade de loja, documente como a rota identifica a loja e quais perfis podem acessar; negar acesso a outra loja retorna 404 por padrão.
+Para fases 0 e 1, o mapa deve conter nome e tipo de cada prop. Se o sistema tem vários tenants (lojas, clínicas, empresas), documente para cada rota como ela identifica o tenant e quais perfis podem acessar; negar acesso a dado de outro tenant retorna 404 por padrão.
 
 ## Convenções
 | Assunto | Decisão |

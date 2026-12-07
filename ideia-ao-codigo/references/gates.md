@@ -61,22 +61,22 @@ Arquitetura, tecnologias e banco foram definidos e aprovados?
 - [ ] A documentação oficial do Laravel Rust foi consultada; versão e data registradas.
 - [ ] Antes do fechamento, um projeto Laravel Rust descartável foi criado em pasta temporária com `laravel new`; `Cargo.toml`, `Cargo.lock`, `package.json` e estrutura gerada foram registrados.
 - [ ] Recursos críticos da arquitetura foram provados no projeto descartável e no banco, não apenas inferidos pela documentação.
-- [ ] Se RLS por tenant for adotada, a prova mostrou models, query builder e SQL direto funcionando com `set_config('app.current_tenant_id', $1, true)` dentro de transação.
+- [ ] Se o isolamento por tenant usar RLS, a prova mostrou models, query builder e SQL direto funcionando com `set_config('app.current_tenant_id', $1, true)` dentro de transação.
 - [ ] A matriz de capacidades cobre todos os recursos de que os requisitos dependem; nenhum está como "Não verificado" sem decisão `[D]` explícita.
 - [ ] Todo requisito que dependia de recurso não confirmado, anunciado ou documentado com ressalva tem decisão `[D]` do usuário.
 - [ ] O usuário foi informado de que o Laravel Rust está em beta e aceitou o risco; a versão está fixada no projeto real planejado.
 - [ ] O projeto segue o caminho padrão do framework: um repositório, Inertia com React, TypeScript, Vite e Tailwind CSS, sem troca das peças que o projeto gerado traz.
-- [ ] `docs/design.md` existe e segue a skill `frontend-design`.
-- [ ] Tokens de cor, tipografia e espacamento ficam em um unico lugar e sao reutilizados pelas telas.
+- [ ] `docs/design.md` existe, nasce do contexto de uso do projeto e, se a Skill `frontend-design` estava disponível, foi produzido com ela (senão, o guia mínimo de `design.md` foi seguido e a decisão está registrada).
+- [ ] Tokens de cor, tipografia e espaçamento ficam em um único lugar e são reutilizados pelas telas.
 - [ ] O banco foi escolhido com os critérios de `arquitetura.md` respondidos e os requisitos de integridade verificados.
-- [ ] Autenticação, autorização, troca de loja e o comportamento de P-05 em várias lojas estão definidos com base na documentação.
-- [ ] A lista `multi-loja.md` passou por completo: tenant em cada entidade, chave composta ou equivalente, RLS, jobs, webhooks, broadcast, admin cross-loja e teste de cruzamento.
-- [ ] Offline não contradiz Inertia. Se houver cliente offline, o navegador mantém apenas estado local permitido e as regras autoritativas continuam no Rust; caso contrário, RF-23 foi reduzido ou adiado explicitamente.
-- [ ] Consumidores externos, como agente de impressão e sincronização, têm autenticação de dispositivo, rotas próprias e decisão de hospedagem do código.
+- [ ] Autenticação e autorização estão definidas com base na documentação, e a matriz de permissões de `requisitos.md` tem onde ser aplicada no backend.
+- [ ] Se o sistema atende vários tenants (lojas, clínicas, empresas): a lista `assets/templates/multi-tenant.md` passou por completo (tenant em cada entidade, chave composta ou equivalente, isolamento no banco, jobs, webhooks, tempo real, acesso administrativo entre tenants e teste de cruzamento entre dois tenants); caso contrário, "Não se aplica" com o motivo.
+- [ ] Se algum requisito prevê uso sem conexão: ele não contradiz o Inertia; o navegador mantém só estado local permitido e as regras autoritativas continuam no Rust; do contrário, o requisito foi reduzido ou adiado explicitamente com decisão `[D]`.
+- [ ] Consumidores externos (dispositivos, integrações, sincronização) têm autenticação própria, rotas próprias e decisão de hospedagem do código.
 - [ ] `docs/rotas-e-paginas.md` cobre a fase 0 e a fase 1, com props nomeadas e tipadas.
-- [ ] Rotas públicas recebem identificador seguro da loja; não são inferidas por enumeração de login ou ID sequencial.
-- [ ] Webhooks não dependem de CSRF e usam autenticação própria, segredo por loja e idempotência externa.
-- [ ] Canais de tempo real têm canal, autorização por loja e teste negativo com duas lojas.
+- [ ] Rotas públicas usam identificador opaco e seguro; não são inferidas por enumeração de login ou ID sequencial.
+- [ ] Webhooks, se houver, não dependem de CSRF e usam autenticação própria, segredo por tenant e idempotência externa.
+- [ ] Canais de tempo real, se houver, têm autorização por tenant e teste negativo com dois tenants.
 - [ ] Se existe API JSON, há consumidor externo identificado que a justifica.
 - [ ] Cada decisão registra alternativas, motivo, aprovador e data.
 - [ ] Cada elemento de arquitetura aponta para o requisito que o justifica.
@@ -107,10 +107,10 @@ O usuário autorizou o início do desenvolvimento?
 
 Ao fim de cada fase, o critério é a definição de feito de fase em `planejamento.md`. A aprovação é a resposta "fase X ok" do usuário depois de testar. Ver `execucao.md`.
 
-Checklist minimo de cada fase:
+Checklist mínimo de cada fase:
 
-- [ ] Telas criadas ou alteradas foram revisadas com `web-design-guidelines`.
-- [ ] `dashboard/index.html` foi atualizado mantendo a mesma identidade visual definida em `docs/design.md`.
+- [ ] Telas criadas ou alteradas foram revisadas com `web-design-guidelines` (ou, sem a Skill, com o checklist de `react-frontend.md`), com achados e correções registrados.
+- [ ] `dashboard/index.html` foi regenerado a partir dos documentos de estado.
 
 ## Controle de mudança
 

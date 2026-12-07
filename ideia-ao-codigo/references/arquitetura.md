@@ -15,19 +15,16 @@ Tudo isso é o que o projeto criado pelo framework já traz. Seguir o caminho pa
 
 ## Ordem de trabalho
 
-Antes do passo 1: se `frontend-design` e `web-design-guidelines` nao estiverem instaladas no projeto, instale com:
-
-- `npx skills add anthropics/skills --skill frontend-design -a claude-code -y`
-- `npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a claude-code -y`
+Antes do passo 1: verifique se as Skills de interface (`frontend-design`, `web-design-guidelines`) estão disponíveis. Se não estiverem, ofereça instalá-las e espere o "sim" do usuário (origens e comandos em `skills-complementares.md`). Sem elas, o passo 5 segue com o guia de `assets/templates/design.md`.
 
 1. Faça a verificação de `laravel-rust.md` e monte a matriz de capacidades. O framework está em beta: registre o risco e leve ao usuário.
 2. Crie um projeto Laravel Rust descartável em pasta temporária. Confirme versão, estrutura gerada, `Cargo.toml`, `Cargo.lock`, `package.json` e recursos críticos da arquitetura. Não use código desse projeto como justificativa sem também registrar o que foi observado nele.
 3. Cruze requisitos com capacidades; resolva conflitos com o usuário.
-4. Modele o domínio; execute a lista `multi-loja.md` antes de aprovar isolamento, RLS, contexto de tenant e RLS em jobs/webhooks.
-5. Gere `docs/design.md` com `frontend-design` usando `assets/templates/design.md` como base, cobrindo: superfícies, público, ação principal, restrições, paleta, tipografia Archivo empacotada no build, wireframes ASCII, detalhe diferenciador, componentes base, regra de botão mostarda único, comanda e trilho.
+4. Modele o domínio. Se o sistema atende várias organizações (lojas, clínicas, empresas) com dados separados, execute a lista `assets/templates/multi-tenant.md` antes de aprovar isolamento, contexto de tenant e o tratamento de jobs e webhooks.
+5. Gere `docs/design.md` (com `frontend-design`, se disponível) usando `assets/templates/design.md` como formato, cobrindo: contexto de uso real, superfícies e público, ação principal de cada superfície, restrições, paleta e tipografia como tokens, wireframes ASCII, um detalhe visual diferenciador e componentes base. A identidade nasce do contexto do usuário, não de um modelo reaproveitado de outro projeto.
 6. Escolha o banco e prove o mecanismo crítico em transação no projeto descartável.
-7. Defina autenticação, autorização, troca de loja e propriedade por loja.
-8. Defina rotas web, rotas externas legítimas, consumidores de impressão/sync e canais de tempo real por tenant.
+7. Defina autenticação, autorização e, se houver vários tenants, troca de contexto e propriedade dos dados por tenant.
+8. Defina rotas web, rotas externas legítimas (webhooks, dispositivos, integrações, com autenticação própria) e canais de tempo real, se houver, com autorização por tenant.
 9. Escreva o mapa de rotas e páginas somente para a fase 0 e as fases seguintes que já possam ser decididas.
 10. Defina estrutura, ambientes, pipeline e deploy.
 11. Liste riscos técnicos e como cada um será reduzido.

@@ -73,6 +73,22 @@ Depois da mudança de arquitetura, todos os arquivos foram relidos em busca de c
 
 17. **A regra de consultar a documentação estava espalhada.** Aparecia em vários arquivos com palavras diferentes, e a matriz tinha um estado "Ausente" que afirmava inexistência. *Correção:* "Regra de validação documental" em sete pontos no início de `laravel-rust.md`, repetida em resumo em `SKILL.md` e na seção 0 do PRD; o estado passou a ser "Não confirmado".
 
+## Achados da revisão do repositório
+
+Revisão feita sobre os arquivos, sem rodar a Skill em agente novo.
+
+18. **Vazamento de projeto específico.** O `SKILL.md`, `arquitetura.md`, `gates.md`, `design.md`, a lista multi-loja e o painel traziam nome, cores, fonte, componentes e requisitos de um sistema de lanchonete (paleta "mostarda", fonte Archivo, "comanda", "trilho", P-05, RF-23, Reverb). Qualquer projeto novo herdaria isso como regra. *Correção:* modelos reescritos de forma genérica (identidade nasce do contexto do usuário); lista renomeada para `multi-tenant.md`; itens do Gate 4 condicionados ("se houver"); `scripts/validar.py` falha se esses termos voltarem.
+
+19. **O painel era um esqueleto.** `dashboard-index.html` dizia "copie o layout do painel oficial", que não existia, mas `SKILL.md`, `execucao.md` e `gates.md` o chamavam de modelo obrigatório. *Correção:* painel completo, estático, sem dependências, com o formato do JSON documentado, renderização por `textContent` (sem injeção de HTML) e modo escuro. O rodapé deixou de citar `docs/pendencias-do-usuario.md`, que não existe.
+
+20. **Regras de interface coladas no topo do `SKILL.md`**, antes da ideia central, e uma instalação de Skills de terceiros com confirmação automática (`-y`). *Correção:* regras movidas para `execucao.md` e `arquitetura.md`; dependências em `skills-complementares.md`, opcionais, com origem listada, pedido de consentimento e alternativa sem a Skill.
+
+21. **Economia de tokens sem fronteira.** Voz curta aplicada a documento ou a pergunta de entrevista degrada o que o usuário lê. *Correção:* `skills-complementares.md` limita a economia ao trabalho interno da execução.
+
+22. **README inconsistente.** Citava um `README.md` dentro da Skill e um arquivo `.skill` que não existiam. *Correção:* README reescrito para a raiz do repositório, com estrutura real, instalação e comando para gerar o `.skill`.
+
+23. **Acentos faltando** em `gates.md` e `arquitetura.md`. Corrigidos.
+
 ## Riscos que continuam abertos
 
 - **A seção 3 de `laravel-rust.md` é de segunda mão.** Veio de um resumo gerado por outro assistente; pode conter erro ou estar desatualizada. A Skill a trata como mapa a confirmar, mas um agente apressado pode tratá-la como referência.

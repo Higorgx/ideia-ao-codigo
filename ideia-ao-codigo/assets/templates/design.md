@@ -2,127 +2,90 @@
 
 Atualizado em: AAAA-MM-DD
 Vale para: todas as telas do sistema e para o painel do projeto (`dashboard/index.html`).
+Produzido com: <`frontend-design` | guia mínimo deste modelo>
+
+Este modelo dá o formato. O conteúdo vem do contexto real do usuário e do produto: uma paleta, uma fonte ou um elemento visual copiados de outro projeto são defeito, não padrão.
 
 ## 1. De onde vem a identidade
 
-- Contexto operacional real:
-- Três superfícies:
-  - Operação
-  - Retaguarda
-  - Cardápio digital
+- Contexto de uso real (onde, em que dispositivo, com que pressa, com que luz):
+- Público e o que ele espera de uma ferramenta como esta:
+- Superfícies (uma linha por tipo de tela, por exemplo operação, retaguarda, área pública):
+
+| Superfície | Quem usa | Ação principal | Dispositivo e contexto |
+|---|---|---|---|
+| | | | |
+
+- Restrições (marca existente, acessibilidade exigida, idioma, desempenho, tema claro/escuro):
 
 ## 2. Cores
 
+Nomes de token descrevem o papel, não a cor.
+
 | Token | Valor | Papel |
 |---|---|---|
-| `--balcao` | | Fundo principal |
-| `--papel` | | Superfície de conteúdo |
-| `--chapa` | | Texto principal e trilho |
-| `--chapa-suave` | | Texto de apoio |
-| `--linha` | | Bordas e divisórias |
-| `--mostarda` | | Ação principal e andamento |
-| `--mostarda-escura` | | Aviso em texto |
-| `--ketchup` | | Erro e bloqueio |
-| `--alface` | | Concluído |
-| `--azulejo` | | Foco e informação neutra |
+| `--cor-fundo` | | Fundo principal |
+| `--cor-superficie` | | Superfície de conteúdo |
+| `--cor-texto` | | Texto principal |
+| `--cor-texto-suave` | | Texto de apoio |
+| `--cor-borda` | | Bordas e divisórias |
+| `--cor-destaque` | | Ação principal |
+| `--cor-aviso` | | Atenção |
+| `--cor-erro` | | Erro e bloqueio |
+| `--cor-sucesso` | | Concluído |
+| `--cor-foco` | | Foco de teclado e informação neutra |
 
-Regras:
+Regras mínimas:
 
-- Um único botão mostarda por tela.
-- Estado nunca só por cor.
-- Mostarda não é texto/link sobre fundo claro.
+- Contraste de texto conforme o nível de acessibilidade combinado (padrão: WCAG AA).
+- Estado nunca só por cor: acompanhe de texto ou ícone.
+- Defina qual elemento recebe a cor de destaque em cada tela, e mantenha essa regra consistente.
 
 ## 3. Tipografia
 
-Fonte obrigatória: Archivo variável, empacotada no build via `@fontsource-variable/archivo`.
+Fonte(s) escolhida(s) e o motivo (legibilidade no contexto de uso, personalidade, licença). A fonte é empacotada no build, não carregada de um serviço externo, salvo decisão registrada.
 
-| Uso | Largura | Peso | Tamanho/entrelinha |
+| Uso | Família | Peso | Tamanho/entrelinha |
 |---|---|---|---|
-| Título/preço/senha | 75% | 800 | |
-| Título de seção | 75% | 800 | |
-| Nome de produto/botão | 100% | 700 | |
-| Texto corrido | 100% | 400 | |
-| Texto de apoio | 100% | 400 | |
+| Título de página | | | |
+| Título de seção | | | |
+| Nome de item / botão | | | |
+| Texto corrido | | | |
+| Texto de apoio | | | |
 
-Regras:
+Regras mínimas:
 
-- Sem caixa alta para rótulos.
-- Números com `font-variant-numeric: tabular-nums`.
-- Português do Brasil com acentuação correta.
+- Números alinhados em tabelas e valores (`font-variant-numeric: tabular-nums`).
+- Idioma do usuário, com acentuação correta.
 
 ## 4. Espaço, toque e forma
 
-- Escala: 4, 8, 12, 16, 24, 32, 48.
-- Alvo mínimo: 44 x 44 px.
-- Operação: botão de produto/pagamento >= 56 px.
-- Cantos quase retos (raio de 3 px).
-- Sem sombra decorativa.
+- Escala de espaçamento (por exemplo 4, 8, 12, 16, 24, 32, 48):
+- Alvo de toque mínimo: 44 x 44 px (maior nas superfícies de operação rápida).
+- Raio de borda e uso de sombra:
+- Tokens de cor, tipografia e espaçamento ficam em um único lugar (configuração do Tailwind ou variáveis CSS) e são reutilizados por todas as telas.
 
-## 5. Elementos exclusivos
+## 5. Elemento diferenciador
 
-### 5.1 Comanda
-
-- Usar apenas para pedido e fila.
-- Nunca usar em formulário/cadastro/relatório.
-
-### 5.2 Trilho
-
-Faixa fixa no topo da operação, sempre nesta ordem:
-
-1. Loja e caixa em uso
-2. Conexão
-3. Vendas não sincronizadas
-4. Operador logado
+Um detalhe visual ou de interação que torna o produto reconhecível, ligado ao contexto de uso (não decorativo). Descreva onde aparece e onde **não** deve aparecer.
 
 ## 6. Wireframes em ASCII
 
-### 6.1 Operação (PDV)
+Um por superfície do item 1. Mostre posição da ação principal, navegação e área de conteúdo.
 
 ```text
 +-----------------------------------------------+
-| trilho                                        |
+| cabeçalho / navegação                          |
 +-----------------------------------------------+
-| busca | produtos | comanda fixa               |
+| conteúdo principal                             |
 +-----------------------------------------------+
-| pagamentos                   | botão mostarda |
+| ação principal                                 |
 +-----------------------------------------------+
-```
-
-### 6.2 Retaguarda
-
-```text
-+-----------------------------------------------+
-| menu                                           |
-+-----------------------------------------------+
-| formulário em coluna única                     |
-+-----------------------------------------------+
-| botão principal à esquerda                     |
-+-----------------------------------------------+
-```
-
-### 6.3 Cardápio digital
-
-```text
-+-------------------------------+
-| cabeçalho loja                |
-+-------------------------------+
-| lista produtos                |
-+-------------------------------+
-| barra fixa de pedido (mostarda)|
-+-------------------------------+
 ```
 
 ## 7. Componentes base
 
-- Botão principal (mostarda)
-- Botão secundário
-- Botão destrutivo
-- Botão de produto
-- Campo com rótulo e erro
-- Selo de estado
-- Comanda
-- Trilho
-- Aviso com borda lateral de estado
+Liste os componentes que as primeiras histórias vão criar (por exemplo botão principal, secundário e destrutivo, campo com rótulo e erro, selo de estado, aviso, tabela, cartão) e, para cada um, o token que usa.
 
 ## 8. Estados obrigatórios
 
@@ -130,9 +93,9 @@ Faixa fixa no topo da operação, sempre nesta ordem:
 - Vazio
 - Erro
 - Sucesso
-- Sem internet (operação)
+- Sem conexão (se o produto prevê uso sem conexão)
 
 ## 9. Modo de trabalho
 
-- Modo normal: apresentar paleta, tipografia e wireframes; aguardar aprovação antes de codar interface.
-- Modo autônomo: gravar este documento, atualizar `dashboard/index.html` e seguir para implementação.
+- Modo normal: apresentar paleta, tipografia e wireframes e aguardar aprovação antes de codar interface.
+- Modo autônomo: gravar este documento, regenerar `dashboard/index.html` e seguir para a implementação.
